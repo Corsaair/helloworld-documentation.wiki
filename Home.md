@@ -18,7 +18,7 @@ the focus could extend to GUI on the desktop and mobile too.
 Documentation
 -------------
 
-[Building Basic](build)
+[Building Basic](build)  
 Starts here.
 
 [Building Debian Packages](build_deb)
