@@ -98,6 +98,9 @@ As a general term I call all those files "the build", but it is important to exp
 All those files are located in the root of the project  
 or are meant to be run from the root of the project (the "packaging builds").
 
+Other files in the root of the projects are documentation files
+like: `LICENSE.md`, `CHANGELOG.md` and `README.md`.
+
 
 ### Auto-generated Directories
 
@@ -143,7 +146,10 @@ contains our command-line manual template(s).
 
 By default, we will want at least one manual, but you could have 2, 3, etc.
 
-TODO
+Because it's easier, we use a markdown syntax and [pandoc](https://github.com/jgm/pandoc) to convert it.
+
+For example:  
+`$ pandoc man/helloworld.1.md -s -t man -o helloworld.1`
 
 **bin-release**  
 contains all the built and generated files that compose our program.
@@ -156,3 +162,128 @@ The `bin-release` can contain a lot of different things, let's consider this dir
 
 
 **bin-deploy**  
+contains the final package(s) to be deployed/published.
+
+See the pattern ? `bin-something`, and `bin` is for binary (in the large sense of the term).
+
+**more**  
+if you use certain types of IDE to edit ActionScript 3.0 sources code, those may generate a `bin-debug` directory.
+
+In general we consider all those `bin-something` directories as "deletable" or "temporary", for example we would not commit them to a repository.
+
+
+### The source code of the program
+
+The very basic would gives something like
+```
+.
+|_ src                       all the sources goes here
+|   |_ version.properties    the semver of the program
+|   |_ helloworld.as         the main file we compile
+|   |_ ...                   other sources
+```
+
+And following the same logic as the `bin-something` directories, we also have the `lib-something` directories that contains "code libraries".
+
+for example:
+
+  - `lib-abc`  
+    would contain ABC files
+  - `lib-swc`  
+    would contain SWC files
+
+#### Special case `version.properties`
+```java
+
+version.major=1
+version.minor=0
+version.patch=0
+
+```
+
+We use [semantic versioning](http://semver.org/)  
+format is `{major}.{minor}.{patch}`.
+
+The program and the build are dependant on this file
+to know the version of the program.
+
+In general, you need to edit this file manually to update the version of your program.
+
+In some cases a build utilities could update this file automatically before the build.
+
+> **Note:**  
+> this `version.properties` come from ant builds (using Java)  
+> but I use it in such a way that it is compatible also with  
+> ActionScript 3 programs and build scripts
+
+
+#### Special case `helloworld.as`
+the main redtamarin file "wrapper"
+
+```actionscript3
+include "corsaair/helloworld/App.as";
+
+import corsaair.helloworld.*;
+import shell.Program;
+
+var version:Object = {};
+include "version.properties";
+var versionstr:String = version.major + "." + version.minor + "." + version.patch;
+
+var app:App = new App( versionstr );
+    app.main( Program.argv );
+
+```
+
+This file is about managing the include files for a Redtamarin program.
+
+Just include every single file or library file there.
+
+> **Note:**  
+> see how we include the `version.properties` file  
+> "as if" it was an AS3 include, so we can reuse it  
+> and inject it as litteral object into the program  
+> constructor.
+
+
+#### About library files
+
+A library file is something you add in `/src`
+that already include a bunch of individual files.
+
+for example: your program need the ansi library
+```
+.
+|_ src
+|   |_ version.properties
+|   |_ helloworld.as
+|   |_ ansilib.as          ansi library file
+|   |_ encoding
+|   |      |_ ansi
+|   |           |_ ...     ansilib source files
+|   |_ ...
+```
+
+then you edit `helloworld.as`
+```actionscript3
+include "ansilib.as"
+
+include "corsaair/helloworld/App.as";
+
+import corsaair.helloworld.*;
+import shell.Program;
+
+...
+```
+
+`ansilib.as` already made the work to organise its own includes
+```actionscript3
+include "encoding/ansi/controls.as";
+include "encoding/ansi/colors.as";
+include "encoding/ansi/backgrounds.as";
+include "encoding/ansi/colorize.as";
+include "encoding/ansi/colorizeWith.as";
+include "encoding/ansi/AnsiString.as";
+
+"ansilib 1.0";
+```
