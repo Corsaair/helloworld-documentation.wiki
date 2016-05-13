@@ -18,6 +18,9 @@ the focus could extend to GUI on the desktop and mobile too.
 Documentation
 -------------
 
+[Building Basic](build)
+Starts here.
+
 [Building Debian Packages](build_deb)
 
 [Building Mac OS X Packages](build_pkg)
