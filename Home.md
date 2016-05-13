@@ -21,6 +21,10 @@ Documentation
 [Building Basic](build)  
 Starts here.
 
+[Building Dependencies](build_deps)  
+The toolchain we use to build programs.
+
+
 [Building Debian Packages](build_deb)
 
 [Building Mac OS X Packages](build_pkg)
