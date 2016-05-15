@@ -25,6 +25,12 @@ Starts here.
 The toolchain we use to build programs.
 
 
+[Building CLI Programs](build_cli)  
+
+
+[Building GUI Programs](build_gui)  
+
+
 [Building Debian Packages](build_deb)
 
 [Building Mac OS X Packages](build_pkg)
