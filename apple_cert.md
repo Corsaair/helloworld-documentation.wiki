@@ -20,4 +20,4 @@ I'm not here to help sell developer licenses but if your goal is to produce comm
     "Security & Privacy", and under "Allow apps downloaded from"  
     to select "Anywhere"
 
-![apple allow apps](../master/gfx/apple_allow_apps.png?raw=true)
+![apple allow apps](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_allow_apps.png?raw=true)
