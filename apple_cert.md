@@ -15,7 +15,7 @@ I'm not here to help sell developer licenses but if your goal is to produce comm
   - first, that developer license is not only for iOS  
     it will allow you to sign Mac OS X desktop applications  
     and also 3rd party applications and installers
-  - without signing your `pkg` or `app` you will have to explain  
+  - by signing your `pkg` or `app` you will avoid to explain  
     to your users how to go in "System Preference" then  
-    "Security & Privacy", and under "Allows app downloaded from"  
+    "Security & Privacy", and under "Allow apps downloaded from"  
     to select "Anywhere"
