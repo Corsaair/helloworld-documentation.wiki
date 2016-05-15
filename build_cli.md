@@ -202,5 +202,27 @@ As a developer building a command-line program here the things you need to edit
     var BASEDEST:String                 = "/usr/local";
     var AUTHOR:String                   = "Zwetan Kjukov";
     ```
-
 That's about it, the rest is about writing and testing your program.
+
+Other files you may need to edit or create are
+
+  - the `build.as3` redbean build
+  - the `build-ARCH.as3` redbean build  
+    replace ARCH with either `linux`, `macosx`, `windows`, etc.
+  - the `README.md` file
+  - the `LICENSE.md` file
+  - the `CHANGELOG.md` file  
+    or edit the one the build is creating for you
+  - the `/man/program.1.md` file  
+    or edit the one the build is creating for you
+  - etc.
+
+Those files are considered "optional", if you don't want to use them
+then simply edit the build script (for ex: `make-linux-deb`) and remove or comment out
+the lines you don't need.
+
+At the contrary if you need more, edit the build script to deal with more.
+
+Other case would be the default templates, for example if you don't like or want to change the default License HTML template in `build/templates/license.html.tpl`, simply edit it.
+
+The point is that this build script is a basic skeleton that does some basic things by default but it would be impossible to cover all the different needs and configurations of any possible command-line programs, so you will need to edit and even heavily edit it for your needs.
