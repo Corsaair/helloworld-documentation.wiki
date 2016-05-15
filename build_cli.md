@@ -81,7 +81,7 @@ will be a wrapper containing
 
 > **Note:**  
 > in retrospect it's good this bug happened  
-> as it forced me to investigate packages, FSH, etc.  
+> as it forced me to investigate packages, FHS, etc.  
 > otherwise I could have been tempted to just install  
 > CLI programs with "just drop'em in your $PATH"
 
@@ -138,3 +138,18 @@ For Linux software not following the standard unix deployment rules.
 > **Note:**  
 > the binary need to be called with its  
 > full path `/opt/helloworld/bin/helloworld`
+
+
+### What I would Advise
+
+Use either `/usr` or `/usr/local` while following the FHS.
+
+If you go with `/opt` is, in general, because you first
+developed your command-line tool for Windows while ignoring the FHS.
+
+It is much harder to move away from `/opt` to follow the FHS
+than doing the opposite, eg. first package for Linux with the FHS in mind,
+then later adapt for Windows if you need to.
+
+
+
