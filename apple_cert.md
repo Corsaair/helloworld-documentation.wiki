@@ -22,7 +22,6 @@ I'm not here to help sell developer licenses but if your goal is to produce comm
     ![apple allow apps](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_allow_apps.png?raw=true)
   - if someone else repackage your app it will invalidate the signature
 
-Even if you plan only to distribute something free, it's better to establish a bit of trust with your users.
-
+If you plan only to distribute something free, it's better to establish a bit of trust with your users.
 Even more true if you plan to actually sell the application you distribute (see this [blog post](https://successfulsoftware.net/2012/08/30/how-to-sign-your-mac-os-x-app-for-gatekeeper/)).
 
