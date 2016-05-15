@@ -1,0 +1,21 @@
+Apple Developer Certificates
+============================
+
+First, you will need an [Apple ID](https://appleid.apple.com/).
+
+Second, you will need to buy an [Apple Developer License](https://developer.apple.com/account/).
+
+Third, you will need to install and configure those certificates.
+
+Introduction
+------------
+
+I'm not here to help sell developer licenses but if your goal is to produce command-line programs, desktop applications and iOS applications that you want to distribute to your final users obtaining a developer license bring a couple of advantages.
+
+  - first, that developer license is not only for iOS  
+    it will allow you to sign Mac OS X desktop applications  
+    and also 3rd party applications and installers
+  - without signing your `pkg` or `app` you will have to explain  
+    to your users how to go in "System Preference" then  
+    "Security & Privacy", and under "Allows app downloaded from"  
+    to select "Anywhere"
