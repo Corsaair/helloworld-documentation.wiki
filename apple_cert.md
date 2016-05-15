@@ -20,4 +20,4 @@ I'm not here to help sell developer licenses but if your goal is to produce comm
     "Security & Privacy", and under "Allow apps downloaded from"  
     to select "Anywhere"
 
-!(apple allow apps)[gfx/apple_allow_apps.png]
+![apple allow apps](gfx/apple_allow_apps.png)
