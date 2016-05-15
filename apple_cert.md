@@ -108,9 +108,7 @@ var DEVELOPER_ID_APPLICATION:String = "3rd Party Mac Developer Application: Zwet
 var DEVELOPER_ID_INSTALLER:String   = "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)";
 ```
 
-For example to sign a `.pkg` (installer) file  
-`$ pkgbuild --sign "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)"`  
-(yes you need to use the whole string)
+see [Signing Under Mac OS X](sign_pkg).
 
 
 Another tool you can use is the **security** command-line utility, but this time to show your signing identities.
