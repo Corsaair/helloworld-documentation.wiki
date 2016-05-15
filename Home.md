@@ -30,6 +30,7 @@ The toolchain we use to build programs.
 
 [Building GUI Programs](build_gui)  
 
+[Building Daemon Programs](build_daemon)  
 
 [Building Debian Packages](build_deb)
 
