@@ -1,5 +1,140 @@
 Building CLI Programs
 =====================
 
-TODO
+[Command-line interface](https://en.wikipedia.org/wiki/Command-line_interface) (wikipedia)
 
+> A **command-line interface** or **command language interpreter** (**CLI**),  
+> also known as **command-line user interface**, **console user interface**,  
+> and **character user interface** (**CUI**), is a means of interacting with  
+> a computer program where the user (or client) issues commands to  
+> the program in the form of successive lines of text (command lines).
+
+Basically a command-line program is an executable that interpret input,
+do some work and sometimes provide some output.
+
+You can have different types of input and output, and can have numerous categories
+of command-line programs: some interact with the user, some talk to remote client via sockets,
+some other only write things in log files, etc.
+
+Our goal is to be able to build those type of programs easily
+and be able to distribute them on multiple platforms: Windows, Mac OS X and Linux.
+
+Where to install CLI Programs ?
+-------------------------------
+
+It can vary a lot depending on what the program is actually doing.
+
+In a general manner, following the [Filesystem Hierarchy Standard](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) is our best bet.
+
+This FHS works with Mac OS X and Linux as they follow POSIX (even if you can have some exceptions)
+but is kind of counter nature to Windows operating systems as they do not really follow POSIX.
+
+Well, we will then force POSIX into Windows or at least assume that the CLI program we produce
+are meant to be run on Windows operating systems setup in such a way they can be compatible with POSIX.
+
+Please follow [Redtamarin Windows Environment Setup](https://github.com/Corsaair/redtamarin/wiki/RedtamarinWindowsEnvironmentSetup).
+
+Yes, it is a big and hard dependency to have to just distribute and install a "little" command-line executable,
+but once we have things "in place" we will then be able to focus on the very peculiar case of Windows CLI programs.
+
+So, following the Filesystem Hierarchy Standard we can have different scenarios to where a CLI executable and other files could be installed: `/usr`, `/usr/local`, `/opt/local` and `/opt`.
+
+### Special consideration for Redtamarin executable
+
+A redtamarin executable is basically a runtime that embed either an ABC or SWF file, we call those projectors.
+
+When those projectors are executed they autodetect the embedded file and execute it.
+
+when you execute
+`$ myprogram`  
+it is the equivalent of  
+`$ redshell myprogram.abc`  
+or  
+`$ redshell myprogram.swf`
+
+Now, there is a little bug in those projectors.
+
+When you install a command-line executable in your path, for example `/usr/bin`,
+you can then call it from any path in your system with `$ myprogram`.
+
+The shell will search your `PATH` to find "myprogram", you type "myprogram"
+but then `/usr/bin/myprogram` is called.
+
+The bug is that the redtamarin runtimes can be confused and think
+the runtime itself is called and not run the program embedded inside the projector.
+
+So, if you run `$ myprogram` you receive the default output of the `redshell` runtime.
+
+see [exe projector does not execute from $PATH](https://github.com/Corsaair/redtamarin/issues/42) (found out where the problem is but not implemented yet).
+
+That means we need a little wrapper script to call our executables (or projectors).
+
+For example:  
+`/usr/bin/helloworld`  
+will be a wrapper containing
+```bash
+#!/bin/sh
+/usr/lib/helloworld/bin/helloworld $@
+```
+  - the full path to the real executable
+  - followed by `$@`, the shell replace `$@` with any arguments you provided
+
+> **Note:**  
+> in retrospect it's good this bug happened  
+> as it forced me to investigate packages, FSH, etc.  
+> otherwise I could have been tempted to just install  
+> CLI programs with "just drop'em in your $PATH"
+
+
+### /usr
+
+For software managed by the system packager,
+and so following the standard unix deployment rules.
+
+```
+/usr/bin/helloworld -> /usr/lib/helloworld/bin/helloworld
+/etc/helloworld/config.conf
+/usr/lib/helloworld/bin/helloworld
+/usr/share/doc/helloworld/license.html
+/usr/share/man/man1/helloworld.1
+```
+
+### /usr/local
+
+For software not managed by the system packager,
+but still following the standard unix deployment rules.
+
+```
+/usr/local/bin/helloworld -> /usr/lib/helloworld/bin/helloworld
+/usr/local/etc/helloworld/config.conf
+/usr/local/lib/helloworld/bin/helloworld
+/usr/local/share/doc/helloworld/license.html
+/usr/local/share/man/man1/helloworld.1
+```
+
+### /opt/local
+
+Special case for Mac OS X (with [macports](https://www.macports.org/))
+
+```
+/opt/local/bin/helloworld -> /usr/lib/helloworld/bin/helloworld
+/opt/local/etc/helloworld/config.conf
+/opt/local/lib/helloworld/bin/helloworld
+/opt/local/share/doc/helloworld/license.html
+/opt/local/share/man/man1/helloworld.1
+```
+
+### /opt
+
+For Linux software not following the standard unix deployment rules.
+
+```
+/opt/helloworld
+/opt/helloworld/bin/helloworld
+/opt/helloworld/docs/documentation.md
+/opt/helloworld/config.conf
+```
+
+> **Note:**  
+> the binary need to be called with its  
+> full path `/opt/helloworld/bin/helloworld`
