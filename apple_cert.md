@@ -33,7 +33,7 @@ Even more true if you plan to actually sell the application you distribute (see 
 > Developer ID certificate lets Gatekeeper verify that they are not  
 > known malware and have not been tampered with.
 
-ALso see [App Distribution Guide](https://developer.apple.com/library/mac/documentation/IDEs/Conceptual/AppDistributionGuide/).
+Also see [App Distribution Guide](https://developer.apple.com/library/mac/documentation/IDEs/Conceptual/AppDistributionGuide/).
 
 Clean Install
 -------------
@@ -136,6 +136,10 @@ Policy: Code Signing
      5 valid identities found
 ```
 
+see [Building Mac OS X Packages](build_pkg) for the build utilities
+
+  - `show-macosx-developer-id`
+  - `show-macosx-signing-identities`
 
 
 iOS Development
