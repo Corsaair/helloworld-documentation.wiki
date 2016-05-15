@@ -35,6 +35,8 @@ The toolchain we use to build programs.
 
 [Building Mac OS X Packages](build_pkg)
 
+[Signing Under Mac OS X](sign_pkg)
+
 [Building Windows Debian Packages](build_deb_win)
 
 
