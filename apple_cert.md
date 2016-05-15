@@ -33,6 +33,7 @@ Even more true if you plan to actually sell the application you distribute (see 
 > Developer ID certificate lets Gatekeeper verify that they are not  
 > known malware and have not been tampered with.
 
+ALso see [App Distribution Guide](https://developer.apple.com/library/mac/documentation/IDEs/Conceptual/AppDistributionGuide/).
 
 Clean Install
 -------------
@@ -70,3 +71,102 @@ and
 ![keychain certs](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_keychain_certs.png)
 
 (all certs should show in green "This certificate is valid")
+
+
+Testing Your Certificates
+-------------------------
+
+In Mac OS X you have a command-line utility **certtool**
+
+the documentation indicates  
+`Display certs and CRLs in keychain: certtool y`
+
+
+Show your Mac OS X Developer IDs  
+`$ certtool y | grep Developer\ ID`
+
+output should be similar to
+```
+   Common Name     : Developer ID Certification Authority
+   Common Name     : Developer ID Application: Zwetan Kjukov (4AT3SFJR6C)
+   Common Name     : Developer ID Certification Authority
+   Common Name     : Developer ID Installer: Zwetan Kjukov (4AT3SFJR6C)
+```
+
+Those common names is what you need to use in general, but not exactly.
+
+It's more about retrieving your "Developer ID",  
+so if you need an ID to sign an installer
+"Common Name     : Developer ID Installer: Zwetan Kjukov (4AT3SFJR6C)"  
+indicates you should use "Zwetan Kjukov (4AT3SFJR6C)".
+
+But that's not enough, you need to use also "3rd Party Mac Developer Installer".
+
+In your build script you would define it this way
+```actionscript3
+var DEVELOPER_ID_APPLICATION:String = "3rd Party Mac Developer Application: Zwetan Kjukov (4AT3SFJR6C)";
+var DEVELOPER_ID_INSTALLER:String   = "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)";
+```
+
+For example to sign a `.pkg` (installer) file  
+`$ pkgbuild --sign "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)"`  
+(yes you need to use the whole string)
+
+
+Another tool you can use is the **security** command-line utility, but this time to show your signing identities.
+
+For example:  
+`$ security find-identity -p codesigning`
+
+output should be similar to
+```
+Policy: Code Signing
+  Matching identities
+  1) DE62E9B69FEE3A42D000000276C4FBAF6D287F6B "iPhone Developer: Zwetan Kjukov (2532X6C4LG)"
+  2) DBC45FAD85A56CB18000000B6424107890D73C65 "iPhone Distribution: Zwetan Kjukov (4AT3SFJR6C)"
+  3) 9EFBD72E08E8C66510000003C4C89A6FC6511CAF "Mac Developer: Zwetan Kjukov (2532X6C4LG)"
+  4) 169940413DF2E03B90000005FD49C320F65312CB "3rd Party Mac Developer Application: Zwetan Kjukov (4AT3SFJR6C)"
+  5) 3083D2FC788B93D92000000E32A9E8F7C1D4B4C7 "gdb-cert"
+     5 identities found
+
+  Valid identities only
+  1) DE62E9B69FEE3A42D000000276C4FBAF6D287F6B "iPhone Developer: Zwetan Kjukov (2532X6C4LG)"
+  2) DBC45FAD85A56CB18000000B6424107890D73C65 "iPhone Distribution: Zwetan Kjukov (4AT3SFJR6C)"
+  3) 9EFBD72E08E8C66510000003C4C89A6FC6511CAF "Mac Developer: Zwetan Kjukov (2532X6C4LG)"
+  4) 169940413DF2E03B90000005FD49C320F65312CB "3rd Party Mac Developer Application: Zwetan Kjukov (4AT3SFJR6C)"
+  5) 3083D2FC788B93D92000000E32A9E8F7C1D4B4C7 "gdb-cert"
+     5 valid identities found
+```
+
+
+
+iOS Development
+---------------
+
+TODO (go in details later on how to sign iOS app)
+
+
+see
+  - [iOS certs](https://developer.apple.com/account/ios/certificate/)
+
+
+Mac OS X Development
+--------------------
+
+Those certs are needed for signing Desktop applications, especially if you want to distribute your app trough the [Mac App Store](http://www.apple.com/osx/apps/app-store/).
+
+But there is more, the **3rd Party** Mac Developer Application and/or Installer, those certs can be used to sign installers like `.pkg` and other libraries and command-line apps.
+
+
+Where to download the **Developer ID Application** cert
+![developerID application](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_devid_application.png)
+
+Where to download the **Developer ID Installer** cert
+![developerID installer](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_devid_installer.png)
+
+From there you can download **developerID_application.cer** and **developerID_installer.cer**
+instal both by double clicking them (Xcode does not install those or I missed something?).
+
+
+see
+  - [Mac certs](https://developer.apple.com/account/mac/certificate/)
