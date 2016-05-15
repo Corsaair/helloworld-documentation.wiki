@@ -18,6 +18,5 @@ I'm not here to help sell developer licenses but if your goal is to produce comm
   - by signing your `pkg` or `app` you will avoid to explain  
     to your users how to go in "System Preference" then  
     "Security & Privacy", and under "Allow apps downloaded from"  
-    to select "Anywhere"
-
-![apple allow apps](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_allow_apps.png?raw=true)
+    to select "Anywhere"  
+    ![apple allow apps](https://github.com/Corsaair/helloworld-documentation/blob/master/gfx/apple_allow_apps.png?raw=true)
