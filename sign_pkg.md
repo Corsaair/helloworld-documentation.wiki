@@ -24,7 +24,7 @@ $ pkgbuild --root path/to/pkgdir \
            --identifier com.corsaair.helloworld \
            --version 1.2.3 \
            --ownership recommended \
-           --sign "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)" \
+           --sign "3rd Party Mac Developer Installer: Zwetan Kjukov (4AT3SFJR6C)"
 ```
 
 
@@ -36,5 +36,9 @@ There you use the `DEVELOPER_ID_APPLICATION` identity with the `codesign` comman
 For the signing to work the executable have to be a Mach-O executable.
 
 For example  
-`$ codesign --force --sign "3rd Party Mac Developer Application: Zwetan Kjukov (4AT3SFJR6C)" path/to/cli/executable`
+```
+$ codesign --force \
+           --sign "3rd Party Mac Developer Application: Zwetan Kjukov (4AT3SFJR6C)" \
+           path/to/cli/executable
+```
 
