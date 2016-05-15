@@ -152,4 +152,55 @@ than doing the opposite, eg. first package for Linux with the FHS in mind,
 then later adapt for Windows if you need to.
 
 
+The Bare Minimum for a CLI Program
+----------------------------------
 
+Technically, once this bug [exe projector does not execute from $PATH](https://github.com/Corsaair/redtamarin/issues/42) is fixed in Redtamarin,
+you would only need to install the executable in `/usr/bin/program` or `/usr/bin/local/program`.
+
+But wait, users using the command-line interface deserve a bit more than that
+
+  - your command-line executable should provide a "help" flag  
+    `$ program -h` or `$ program --help`
+  - it would be nice too to provide a "version" flag  
+    `$ program -v` or `$ program --version`
+  - you would want to include a manual  
+    `$ man program`
+  - you would also want to include other types of documentation  
+    like a `README`, a `CHANGELOG`, a `LICENSE`, etc.
+  - and maybe other files
+
+By default in the different build scripts all that will be automatically build for you.
+
+Wether you use `make-linux-deb`, `make-macosx-pkg`, etc.  
+here what will happen by default  
+
+  - the file `src/version.properties` will be used  
+    to version your build, the package, the manual, etc.
+  - If the manual template is not found in `/man/program.1.md`  
+    it will be automatically created for you
+  - if the manual is found, it will be updated  
+    with the name of the program, the version, the current date, the author, etc.
+  - if the `CHANGELOG.md` file is not found  
+    it will be automatically created for you
+  - if the `test_man` file is not found  
+    it will be automatically created for you
+
+As a developer building a command-line program here the things you need to edit
+
+  - the file `src/version.properties`  
+    to inform of the semantic version of your program  
+    default is `1.0.0`
+  - the build script variables  
+    for example  
+    
+    ```actionscript3
+    var NAME:String                     = "helloworld";
+    var DATE:Date                       = new Date();
+    var DESC:String                     = "The Hello World program.";
+    var PKGID:String                    = "com.corsaair.helloworld";
+    var BASEDEST:String                 = "/usr/local";
+    var AUTHOR:String                   = "Zwetan Kjukov";
+    ```
+
+That's about it, the rest is about writing and testing your program.
