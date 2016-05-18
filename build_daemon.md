@@ -16,6 +16,18 @@ Building Daemon Programs
 Under Linux
 -----------
 
+Different things
+
+  - using `&`
+  - using `nohup` and `&`
+  - using System V Init
+  - using Upstart
+  - using systemd
+
+
+
+
+
 see
   - [Daemon](https://wiki.debian.org/Daemon) (Debian wiki)
   - [How to Daemonize in Linux](http://www.itp.uzh.ch/~dpotter/howto/daemonize)
@@ -32,6 +44,8 @@ see
 Under Mac OS X
 --------------
 
+Mainly about using and configuring LaunchD.
+
 see
   - []()
   - []()
@@ -46,6 +60,16 @@ see
 
 Under Windows
 -------------
+
+Daemons are in general called services under Windows, even if the principle is the same, the internals are much different.
+
+Different things
+
+  - using sc.exe / srvany.exe
+  - using nssm
+
+
+
 
 see
   - []()
