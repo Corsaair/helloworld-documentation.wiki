@@ -32,6 +32,8 @@ The toolchain we use to build programs.
 
 [Building Daemon Programs](build_daemon)  
 
+[Building Shell Programs](build_shell)  
+
 [Building Debian Packages](build_deb)
 
 [Building Mac OS X Packages](build_pkg)
