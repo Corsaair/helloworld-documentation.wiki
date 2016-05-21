@@ -480,4 +480,10 @@ package corsaair.helloworld
 }
 ```
 
+See how it look like in [REPL / Shell helloworld example](https://asciinema.org/a/0bio8vnaacxl9gtj1wepovua6)
+
+[![asciicast](https://asciinema.org/a/0bio8vnaacxl9gtj1wepovua6.png)](https://asciinema.org/a/0bio8vnaacxl9gtj1wepovua6)
+
+
+
 TODO
