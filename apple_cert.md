@@ -42,6 +42,7 @@ Clean Install
     add your Apple ID (eg. `zwetan@corsaair.com` )
   - Close Xcode
   - Open Keychain Access app  
+    (`/Applications/Utilities/Keychain Access.app`)  
     in "View" select "Show Expired Certificates"  
     in both **login** and **System**  
     delete all certificates
